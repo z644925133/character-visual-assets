@@ -1,0 +1,17 @@
+# Keep local inputs, generated files and archives out of version control.
+*
+!/.gitignore
+!/README.md
+!/SKILL.md
+!/LICENSE
+!/agents/
+!/agents/openai.yaml
+!/references/
+!/references/production.md
+!/scripts/
+!/scripts/asset_pack.py
+!/templates/
+!/templates/index.csv
+!/templates/summary.md
+!/tests/
+!/tests/test_asset_pack.py
