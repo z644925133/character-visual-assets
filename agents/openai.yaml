@@ -1,4 +1,4 @@
 interface:
-  display_name: "角色视觉资产制作"
-  short_description: "制作多角度角色参考图，检查换装、表情与姿态的一致性，按版本归档"
-  default_prompt: "使用 $character-visual-assets 整理角色参考图，保留关键外观，按需要补齐视角与造型，并列出需要复核的差异。"
+  display_name: "Character Visual Assets"
+  short_description: "Design character views and check continuity across shots"
+  default_prompt: "Use $character-visual-assets to review these character references, identify the most useful missing view, and produce it while preserving the defining features."

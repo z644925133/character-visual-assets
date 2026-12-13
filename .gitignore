@@ -2,17 +2,22 @@
 *
 !/.gitignore
 !/README.md
+!/README.zh-CN.md
 !/SKILL.md
 !/LICENSE
 !/agents/
 !/agents/openai.yaml
 !/references/
 !/references/production.md
+!/references/production.zh-CN.md
+!/references/workflow.zh-CN.md
 !/scripts/
 !/scripts/asset_pack.py
 !/templates/
 !/templates/index.csv
 !/templates/summary.md
+!/templates/index.zh-CN.csv
+!/templates/summary.zh-CN.md
 !/tests/
 !/tests/test_asset_pack.py
 

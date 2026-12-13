@@ -13,8 +13,8 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "scripts" / "asset_pack.py"
-INDEX = "00_资产索引.csv"
-SUMMARY = "00_制作总结.md"
+INDEX = "00_asset_index.csv"
+SUMMARY = "00_production_summary.md"
 
 
 class ArchiveTests(unittest.TestCase):
@@ -30,8 +30,8 @@ class ArchiveTests(unittest.TestCase):
         self.out = self.work / "bundle.zip"
         self.header = (ROOT / "templates" / "index.csv").read_text(encoding="utf-8-sig").strip().split(",")
         self.rows = [
-            ["A", "001", "已确认", "设计稿", "正面轮廓", "images/front.png"],
-            ["A", "002", "待审", "001", "斜侧面与遮挡", "images/angle.png"],
+            ["A", "001", "approved", "design", "Front silhouette", "images/front.png"],
+            ["A", "002", "pending", "001", "Three-quarter view and occlusion", "images/angle.png"],
         ]
         (self.batch / "images").mkdir()
         for n, row in enumerate(self.rows):
@@ -57,12 +57,46 @@ class ArchiveTests(unittest.TestCase):
             self.assertEqual(archive.read(SUMMARY), self.summary.read_bytes())
             data = io.StringIO(archive.read(INDEX).decode("utf-8-sig"))
             header, *rows = list(csv.reader(data))
-            self.assertEqual(header, self.header + ["宽度 px", "高度 px", "SHA-256"])
+            self.assertEqual(header, self.header + ["width_px", "height_px", "sha256"])
             self.assertEqual([r[:6] for r in rows], self.rows)
             for n, row in enumerate(rows):
                 original = (self.batch / row[5]).read_bytes()
                 self.assertEqual(archive.read(row[5]), original)
                 self.assertEqual(row[6:], [str(8 + n), "10", hashlib.sha256(original).hexdigest()])
+
+    def test_chinese_templates(self):
+        folder = ROOT / "templates"
+        self.header = (folder / "index.zh-CN.csv").read_text(encoding="utf-8-sig").strip().split(",")
+        self.summary.write_bytes((folder / "summary.zh-CN.md").read_bytes())
+        self.rows[0][2], self.rows[1][2] = "已确认", "待审"
+        self.build()
+        self.command("check", self.out)
+        with zipfile.ZipFile(self.out) as archive:
+            self.assertEqual(archive.read("00_制作总结.md"), self.summary.read_bytes())
+            data = io.StringIO(archive.read("00_资产索引.csv").decode("utf-8-sig"))
+            header, *rows = list(csv.reader(data))
+            self.assertEqual(header, self.header + ["宽度 px", "高度 px", "SHA-256"])
+            self.assertEqual([r[:6] for r in rows], self.rows)
+
+    def test_reject_mixed_reserved_columns(self):
+        self.header.append("角色")
+        for row in self.rows:
+            row.append("A")
+        self.build(ok=False)
+        self.assertFalse(self.out.exists())
+
+    def test_utf8_notes_and_filenames(self):
+        self.header.append("notes")
+        for row in self.rows:
+            row.append("检查字体")
+        name = "images/正面.png"
+        (self.batch / self.rows[0][5]).rename(self.batch / name)
+        self.rows[0][5] = name
+        self.build()
+        self.command("check", self.out)
+        with zipfile.ZipFile(self.out) as z:
+            self.assertIn(name, z.namelist())
+            self.assertIn("检查字体", z.read(INDEX).decode("utf-8-sig"))
 
     def test_no_overwrite(self):
         self.out.write_bytes(b"keep")

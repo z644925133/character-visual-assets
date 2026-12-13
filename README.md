@@ -1,93 +1,93 @@
-# 角色视觉资产制作
+# Character Visual Assets
 
-**Character Visual Assets** · 用一组可复用的参考图，保持角色在不同镜头里的辨识度。
+**English** · [简体中文](README.zh-CN.md)
 
-同一个角色从正面转到侧面，换掉整套衣服，再坐下来写字。哪些特征应该保持，哪些细节应该跟着动作变？这个 Agent Skill 把选图、生成、对照和归档串起来，适用于写实人物、插画和风格化角色。
+An Agent Skill for building a reusable set of character stills. Start with an approved image, vary the pose or outfit, and check whether the next shot still reads as the same person. Use it with realistic portraits, illustrations, or stylized designs.
 
-[快速开始](#快速开始) · [技能正文](SKILL.md) · [制作卡与验收方法](references/production.md) · [索引模板](templates/index.csv) · [总结模板](templates/summary.md)
+[Quick start](#quick-start) · [Skill](SKILL.md) · [Production guide](references/production.md) · [Asset index](templates/index.csv) · [Review template](templates/summary.md)
 
-## 图文示例
+## Visual walkthrough
 
-以下 12 张均为 **AI 生成的静帧**，按四组展示同一角色的变化。每组都给出一个可以直接观察的判断依据。
+These **12 AI-generated stills** show four ways to check continuity. Each set isolates a different design question.
 
-### 01　转头时，怎么保留辨识度？
+### 01 · Head direction and gaze
 
-| 正面 | 斜侧回望 | 侧面 |
+| Front | Three-quarter view | Profile |
 | :---: | :---: | :---: |
-| ![正面近景，视线朝向镜头](docs/images/view-front.webp) | ![头部转向画面右侧，视线仍回到镜头](docs/images/view-turn.webp) | ![侧面近景，视线随头部转向画面右侧](docs/images/view-profile.webp) |
+| ![Front view with eyes on the camera](docs/images/view-front.webp) | ![Head turned to the right of the frame, eyes still on the camera](docs/images/view-turn.webp) | ![Profile looking to the right of the frame](docs/images/view-profile.webp) |
 
-先看中间一张。脸已经转向画面右侧，眼睛仍看着镜头。到了右图，视线才跟着转过去。**把头部朝向和视线落点分开写**，就能清楚表达“回望”和“看向前方”的区别。
+In the middle image, the head turns while the eyes stay on the camera. In the profile, the gaze follows the turn. **Describe head direction and gaze separately** to distinguish a sidelong glance from looking straight ahead.
 
-正面适合看眼形和唇线，侧面适合看鼻尖、嘴唇与下巴的相对位置。远侧眼睛被遮住时，保留自然遮挡。
+Check eye shape and the line of the lips from the front. In profile, compare the relative positions of the nose, lips, and chin. Let the far eye disappear naturally.
 
-### 02　换一套衣服，怎么检查身形？
+### 02 · The same pose in three outfits
 
-| 基准站姿 | 日常穿搭 | 运动造型 |
+| Base outfit | Everyday wear | Sportswear |
 | :---: | :---: | :---: |
-| ![橙色无袖上衣、深色长裙与凉鞋](docs/images/look-skirt.webp) | ![浅蓝针织衫、牛仔裤与白鞋](docs/images/look-denim.webp) | ![拼色短袖、运动短裤与条纹袜](docs/images/look-sport.webp) |
+| ![Orange sleeveless top, long navy skirt and sandals](docs/images/look-skirt.webp) | ![Blue cardigan, straight-leg jeans and white shoes](docs/images/look-denim.webp) | ![Two-tone shirt, green shorts and striped socks](docs/images/look-sport.webp) |
 
-三张都保留正面站姿和相近构图。长裙换成牛仔裤后，腰线看起来低了一截。**先对照肩线、指尖与脚底，再判断比例是否变了**。裙腰和裤腰的高度不同，单看腰线容易误判。
+The waistband appears lower in the jeans. Before you adjust the body, **compare the shoulders, fingertips, and soles** across all three frames. Different garments sit at different heights on the same body.
 
-> **换装指令示例**　以全身站姿图为底图，保留脸部特征、肩宽、双手位置、双脚间距和机位。换成浅蓝短袖针织衫、白色内搭、直筒牛仔裤和白鞋。衣摆随新面料自然垂落，鞋底贴地，头顶和脚下都留出空间。
+> **Try this edit** — Start from the full-length standing reference. Keep the face, shoulder width, hand positions, stance, and camera angle. Change the outfit to a pale blue short-sleeved cardigan over a white tee, straight-leg jeans, and white shoes. Let the knit drape naturally. Keep both soles on the ground and leave space above the head and below the feet.
 
-### 03　同样是走路，怎么控制动作幅度？
+### 03 · Weight and stride
 
-| 坐姿 | 大步行走 | 日常步幅 |
+| Seated | Long stride | Relaxed walk |
 | :---: | :---: | :---: |
-| ![坐在长凳上，一手搭膝，另一手扶住凳面](docs/images/motion-seated.webp) | ![侧身迈大步，手臂前后摆开，裙摆扬起](docs/images/motion-stride.webp) | ![步幅缩小，摆臂收拢，裙摆下垂](docs/images/motion-step.webp) |
+| ![Seated on a bench with one hand on the knee and one on the seat](docs/images/motion-seated.webp) | ![Wide step with a pronounced arm swing and flowing skirt](docs/images/motion-stride.webp) | ![Shorter step with the arms closer to the body](docs/images/motion-step.webp) |
 
-看中图和右图。脚步收小后，手臂靠近躯干，裙摆也收了回来。想表现从容散步，可以用右图做动作参考。想表现赶路，中图的摆臂和迈步更有力。
+Compare the two walking poses. As the step shortens, the arms swing less and the skirt settles closer to the legs. Use the longer stride to suggest urgency and the shorter one for an unhurried walk.
 
-坐姿要另查接触点。看扶凳的手有没有压在凳面上，再看裙摆如何绕过膝盖、垂向脚踝。
+For the seated pose, inspect the contact points. Does the supporting hand rest on the bench? Does the fabric fall naturally over the knees?
 
-### 04　只换眼神和表情，前后画面还能接上吗？
+### 04 · A change of expression across three shots
 
-| 低头写字 | 抬眼停笔 | 闭口浅笑 |
+| Writing | Looking up | A small smile |
 | :---: | :---: | :---: |
-| ![低头看向纸面，右手持笔](docs/images/shot-write.webp) | ![抬头看向镜头，笔仍握在手中](docs/images/shot-pause.webp) | ![保持视线，嘴角略微上扬](docs/images/shot-smile.webp) |
+| ![Looking down at the page with a pen in the right hand](docs/images/shot-write.webp) | ![Looking up, still holding the pen](docs/images/shot-pause.webp) | ![Holding eye contact with a slight closed-mouth smile](docs/images/shot-smile.webp) |
 
-这组三张可以分两遍看。第一遍只看脸，注意视线先从纸面移向镜头，随后嘴角上扬、下眼睑轻微收紧。第二遍遮住脸，看握笔手、线圈本的装订边、衣扣和窗框有没有跳动。
+Look at the face first. The gaze lifts from the page, then the corners of the mouth rise and the lower eyelids tighten slightly. Now cover the face and compare the pen grip, notebook binding, buttons, and window frame.
 
-**复用方法**　需要改笑容时，优先选中间的抬眼图作底图。它已经有合适的头部角度、机位和道具位置，只需调整表情。以上展示的是静帧之间的连续性，尚未验证帧间运动或口型。
+**To revise the smile**, start with the middle frame. It already has the right head angle, framing, and props. Only the expression needs to change. This comparison covers stills. Motion and lip sync require separate tests.
 
-## 快速开始
+## Quick start
 
-下载或克隆仓库，将包含 `SKILL.md` 的根目录命名为 `character-visual-assets`，保留子目录结构，放入客户端的技能目录。也可以在支持读取文件的会话中提供技能正文和所需的配套文件。
+1. Download or clone this repository. Keep the folder containing `SKILL.md` and its subfolders together under the name `character-visual-assets`.
+2. Place the folder in your client's skills directory, or supply the skill and supporting files to a session that can read them.
+3. Provide reference images you have permission to use. Choose one of the prompts below.
 
-准备一张有权使用的参考图，按当前目标选择一条指令。
+**Create a view**
 
-**第一次制作**
+> Use $character-visual-assets to select a close-up as the reference. Identify two defining features, then create a three-quarter view. Return the images separately and flag any details hidden by the turn.
 
-> 使用 $character-visual-assets，先从这组图片中选一张适合做基准的近景，说明最值得保留的两个特征，再补一张斜侧面。请分开交付两张图，并标出侧面仍无法确认的细节。
+**Review an existing sequence**
 
-**已有一组图，只做检查**
+> Use $character-visual-assets to compare these three frames in order. Check appearance, gaze, hands, and props. Identify the most distracting discontinuity and recommend a starting frame for a revision. Review only.
 
-> 使用 $character-visual-assets，按顺序核对这三张图的角色外观、视线、手势和道具。指出最影响接镜的一处差异，建议从哪张图返修。先不生成新图。
-
-| 任务 | 输入 | 交付 |
+| Task | Input | Deliverable |
 | --- | --- | --- |
-| 确定形象 | 设计要求或已选原图 | 一张基准图与需要保持的特征 |
-| 换装与表情 | 基准图和本次改动要求 | 独立静帧及差异说明 |
-| 连续性检查 | 多张相关画面 | 按图标出的偏差、修正顺序和未核实项 |
-| 版本归档 | 选定图片、索引与总结 | 可复核的 ZIP 包和可编辑总结 |
+| Establish a design | Brief or selected image | Reference still and defining traits |
+| Change an outfit or expression | Base image and requested change | New still and a short change note |
+| Review continuity | Related frames in order | Specific discrepancies, fixes, and open questions |
+| Archive a version | Selected images, index, and summary | Verified ZIP and editable notes |
 
-生图和编辑由所在客户端的图像能力完成。没有图像工具时，可先完成选图、审阅和编辑指令。归档工具只检查文件完整性，视觉一致性和使用许可需另行确认。
+The host client provides image generation and editing. Without image tools, use the skill for reference selection, review, and edit instructions. The archive checker verifies files. A reviewer still needs to assess visual quality and usage rights.
 
-## 可选的本地归档
+## Optional local archive
 
-需要 Python 3.9 及以上版本和 Pillow。在仓库根目录运行以下命令。仅阅读和使用工作流无需安装 Python 依赖。
+Only the archive tool requires Python 3.9+ and Pillow. Run these commands from the repository root.
 
 ```sh
 python3 -m pip install Pillow
 python3 -m unittest discover -s tests -v
 ```
 
-在代码仓库外准备一个工作目录，例如 `../batch/`，放入选定的图片和两份模板的副本。填写总结，在索引中每图写一行。以下仅示范索引格式，文件名应替换为实际相对路径。
+Create a working folder outside the repository, such as `../batch/`. Copy the [CSV index](templates/index.csv) and [summary](templates/summary.md) into it. Fill in the summary and add one row per image. Use paths relative to the CSV.
 
 ```csv
-角色,编号,状态,对照依据,用途与复核重点,包内路径
-A,001,已确认,设计稿,正面轮廓,images/front.png
-A,002,待审,001,斜侧面与遮挡,images/angle.png
+character,id,status,reference,review_focus,path
+A,001,approved,design,Front silhouette,images/front.png
+A,002,pending,001,Three-quarter view and occlusion,images/angle.png
 ```
 
 ```sh
@@ -95,8 +95,8 @@ python3 scripts/asset_pack.py build ../batch/index.csv ../batch/summary.md ../bu
 python3 scripts/asset_pack.py check ../bundle-v1.zip
 ```
 
-构建会读取清单中的 PNG、JPEG 或 WebP 静态图，生成尺寸和 SHA-256，拒绝重复图片与覆盖已有输出。检查命令只读，可重复执行。
+The tool records dimensions and SHA-256 hashes for the listed PNG, JPEG, or WebP stills. It rejects duplicate images and refuses to overwrite an existing archive. The read-only check also supports earlier Chinese-language bundles.
 
-## 素材与隐私
+## Privacy
 
-归档脚本在本地运行，无网络请求。ZIP 会保留图片原始字节和元数据，以及索引和总结中的文字。只使用有权处理的素材，公开展示前单独核对内容、来源、许可与元数据。请勿将工作目录、原始参考或制作归档提交到公开仓库。
+The archive tool runs locally without network requests. ZIPs retain the original image bytes, embedded metadata, index, and notes. Review the content and permissions before sharing any examples. Keep source material and working archives outside public repositories.

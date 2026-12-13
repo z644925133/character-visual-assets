@@ -1,21 +1,21 @@
-# 角色视觉资产验收
+# Character Asset Review
 
-- 角色代号与版本　［填写］
-- 目标与使用范围　［填写］
+- Character code and version — [fill in]
+- Intended use and sharing limits — [fill in]
 
-## 可用图片
+## Selected images
 
-| 编号 | 用途 | 状态 | 使用限制 |
+| ID | Purpose | Status | Restrictions |
 | --- | --- | --- | --- |
 |  |  |  |  |
 
-## 对照结果
+## Comparison
 
-- 直接参考与保留特征　［填写］
-- 本轮改变的内容　［填写］
-- 初稿与修订差异　［填写］
-- 未核实或未测试的部分　［填写］
+- Direct references and defining features — [fill in]
+- Requested change — [fill in]
+- Differences between the initial result and the revision — [fill in]
+- Details that remain unverified — [fill in]
 
-## 下一步
+## Next decision
 
-［记录仍需确认的差异，或说明已满足哪些交付条件。］
+[Identify the remaining decision or explain why this version meets its intended use.]

@@ -1,31 +1,33 @@
 ---
 name: character-visual-assets
-description: "制作、续做、复核和归档可复用的静态角色视觉资产。适用于写实人物、插画和风格化角色的形象定稿、多角度参考、表情与姿态、换装、多角色画面和跨镜头一致性检查。单次人像美化、纯文字创作、配音与视频制作不自动触发。"
+description: "Create, extend, review, and package reusable character art for realistic or stylized still images. Use for character reference sheets, multiple views, expressions, poses, outfit changes, group shots, continuity checks, and versioned asset archives. Exclude standalone retouching, prose, voice work, and video production."
 ---
 
-# 角色视觉资产制作
+# Character Visual Assets
 
-把角色的关键外观整理为可反复使用的参考图，在改变视角、动作、服装或场景时保持形象一致。按需求交付独立图片、对照结论或带索引的版本包。
+Build a set of stills that keeps a character recognizable as the shot changes. Respond in the user's language. Use English for shared project names, filenames, and new templates by default. Follow an established naming scheme when continuing an existing archive.
 
-## 1. 确定目标与依据
+## 1. Establish the reference
 
-- 先看本次用途、实际原图及最近的明确选择。区分已确认、暂用、候选和弃用。依据冲突时说明差异，只暂停受影响的部分。
-- 分开记录必须保持的特征和允许改变的内容。依据当前设计确定轮廓、形貌、比例和风格，不沿用其他角色的参数。核对参考来源和许可范围，无法确认时标为待核。
-- 只评估时给出判断与证据。要求制作时交付实际图片。缺少图像能力时，先完成可做的选图与编辑指令，标明未生成部分。
+- Identify the intended use and inspect the actual source images. Check the latest selections and keep approved, provisional, alternate, and rejected versions distinct. If two decisions conflict, flag the sources and pause only the affected choice.
+- Separate defining features from details that can change. Choose two recognizable traits, a silhouette, and a style reference for this character. Check the source and permitted use of references. Flag unresolved permissions.
+- For a review, report findings with evidence. For a production request, deliver the images if the host can generate or edit them. If it cannot, select references, give precise edit instructions, and state what remains unrendered.
 
-## 2. 按需生成或编辑
+## 2. Make only the views the task needs
 
-- 已有合用的图就复用。新角色从最能确定外观的一张图开始。近景优先定面部与神态，全身设计优先定轮廓与比例。按用途补视角、表情、姿势和造型，无固定张数。
-- 优先使用现有图像能力，按任务选择生图或局部编辑。以单张原图作为编辑基础，指定每张辅助图的用途，拼图仅供审阅。一次优先改变一个关键因素，允许合理的联动。参见[制作卡与选图方法](references/production.md)。
-- 在关键选择处给出候选编号、推荐理由和主要差异。仅按明确选择锁定对应版本。收到“继续”可推进下一项，保留其他图片的原状态。
+- Reuse an existing image when it fits. Start a new design with the most informative view. Choose a close-up for facial features or a full-length pose for proportions. Add angles, expressions, outfits, and action poses as the shots require.
+- Use a single source image as the base. Give each additional reference one job. Reserve contact sheets for review. Change one main variable at a time and allow the natural consequences, such as a shorter stride reducing arm swing. See the [production guide](references/production.md).
+- At a decision point, identify the options, recommend one, and explain the most important difference. Mark only explicitly selected versions as approved. A request to continue leaves previous review states unchanged.
 
-## 3. 对照验收
+## 3. Check continuity
 
-- 对照基准图检查辨识特征、比例、动作与接触关系，再检查服装、道具、光向和构图。多人画面逐人核对。以已选风格判断夸张程度。
-- 出现偏差时回到最近合格的底图，优先修正影响最大的偏差。反复失败先排查参考冲突。满足使用要求就停止。
-- 复测只覆盖实际风险，区分单张可用与跨画面稳定。记录实测条件、结果和未测项。静帧结论仅适用于已验证的静态用途。
+- Compare defining features, proportions, the action, and physical contact first. Then inspect clothing, props, lighting direction, and framing. Check each person in a group separately. Judge exaggeration against the chosen art style.
+- If the result drifts, return to the last usable image and correct the largest discrepancy. Check conflicting references before retrying. Stop when the image meets its intended use.
+- Retest the specific risk. Distinguish a usable still from consistency across shots. Record the conditions, outcomes, and limits of each test. Draw no conclusions about motion or lip sync from stills alone.
 
-## 4. 交付与保密
+## 4. Deliver and protect the work
 
-- 小修交付改图和变化说明。批量归档按[交付模板](references/production.md)保留原图、索引与可编辑总结。使用[归档工具](scripts/asset_pack.py)构建或只读检查版本包。文件校验、视觉判断和使用许可分别确认。
-- 内部资料与展示内容分开。默认只介绍制作能力与交付形式。经允许展示成品时，使用独立的匿名副本，核对画面、文件名、元数据与说明。隐藏项目名、人物名、来源和私有设定。即使删去文字仍可识别来源时，不展示该素材。
+- For a small edit, return the revised image and a short change note. For an archive, keep the originals, an [index](templates/index.csv), and an [editable summary](templates/summary.md). Use the [local archive tool](scripts/asset_pack.py) to build a new version or check an existing one. Assess file integrity, visual quality, and permission to share separately.
+- Keep working files private. For authorized public examples, prepare separate copies. Review the visuals, filenames, metadata, and captions for identifying details. Use a text description if the images would still reveal a confidential source.
+
+[简体中文使用指南](references/workflow.zh-CN.md)

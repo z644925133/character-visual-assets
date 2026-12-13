@@ -1,65 +1,68 @@
-# 制作卡与交付模板
+# Production guide
 
-按需选用各节。模板只用代号，代号与真实资料的对应关系单独保管。
+[简体中文](production.zh-CN.md)
 
-## 制作卡
+Use the sections relevant to the current shot. Assign a neutral character code and store any identity mapping separately.
 
-- 对象与目标　［临时代号］［版本］［交付用途、画幅和风格］
-- 固定特征　［最容易认出的轮廓、形貌、体态或造型特征］［已确认的参考图编号］
-- 可变内容　［角度、表情、服装、姿势、光线或场景］［允许自然联动的部分］
-- 镜头条件　［构图、视线、动作、遮挡、道具位置和光向］
-- 操作记录　［每张输入的编号、顺序和作用］［实际指令、工具和可见设置］［初稿、修订与结论］
-- 使用范围　［内部使用、允许展示或待核］［适用渠道］。将来源和许可凭据另存于受限记录。
+## Shot brief
 
-## 参考图选择
+- **Deliverable** — Character code, version, purpose, aspect ratio, and style.
+- **Keep** — Defining features, silhouette, proportions, and approved reference IDs.
+- **Change** — View, expression, outfit, pose, lighting, or setting. Include natural secondary changes.
+- **Frame** — Camera position, eye line, gesture, occlusion, prop placement, and light direction.
+- **Record** — Ordered input IDs, each input's role, actual instructions, tool, visible settings, initial output, revisions, and review decision.
+- **Permissions** — Internal use, approved channels, or unresolved. Store evidence separately with restricted access.
 
-| 任务 | 首选输入 | 重点检查 |
+## Pick the base image
+
+| Task | Start with | Inspect |
 | --- | --- | --- |
-| 转头或变换表情 | 角度最接近的已选近景 | 眼神、轮廓、嘴部变化是否自然，是否误做镜像 |
-| 全身或换装 | 已选全身图，必要时加服装图 | 身体比例、重心、手脚、服装结构和遮挡 |
-| 改动作或场景 | 已选姿势或同机位底图 | 关节、接触点、尺度、投影和光向 |
-| 多人同框 | 各自的独立参考图 | 各自的位置、视线、动作与服装归属 |
-| 连续画面 | 相应底图和上一张已选画面 | 道具方向、相对位置、造型与环境的变化是否有依据 |
+| Head turn or expression | Closest approved portrait | Gaze, silhouette, lips, and unwanted mirroring |
+| Full body or outfit | Approved standing image, plus clothing reference if needed | Proportions, balance, hands, feet, fabric, and occlusion |
+| Action or environment | Selected pose or matching camera setup | Joints, contact points, scale, shadows, and light direction |
+| Group shot | Separate reference for each person | Relative positions, gaze, gestures, and outfit ownership |
+| Sequence | Base for this shot and the preceding selected frame | Prop orientation, relative positions, styling, and background |
 
-对插画、漫画或风格化角色，按设计稿检查特有的比例、线条、色块与轮廓。把人物自身左右和画面左右标清。分别记录画面顺序和实际输入关系。
+Judge stylized proportions, outlines, colors, and shapes against the design sheet. Specify whether left and right refer to the character or the frame. Record shot order separately from the images used to generate each shot.
 
-按需套用这条编辑指令，删掉没有提供的参考。
+> Use [image A] as the base. Preserve [features and framing]. Use [image B] only for [specific detail]. Change [one element] so that [observable result]. Allow [natural secondary changes]. Return one standalone still in [aspect ratio].
 
-> 以［图一］为底图，保留［关键特征和构图］。［图二］仅提供［限定用途］。只改变［目标］，使［可观察的结果］。允许［必要的自然变化］。输出单张［画幅］的独立静帧。
+Omit references that were not supplied.
 
-## 复测
+## Review and retest
 
-- 日常只复查本次改动及高风险部位。看不清就标为未核实，符合用途即停止。
-- 验证复用能力时，选实际需要的换装、姿态或新场景做对照。先固定其他条件，再单独改变目标项。
-- 比较两种方法时，保持输入、构图和可控参数一致，只改待测因素。分别保留首次结果，隐去方法名对照。报告实际可用数和总数，勿用精选成品推算首次成功率。
-- 只有在画幅、视角和姿势可比时才量局部位置。缩放后用相同可见跨度归一化。位置相近不足以证明角色一致。
-- 跨会话、换模型或多人同框需要分别实测。未做的测试明确标注。
+- Check the requested change and the areas most likely to drift. Flag hidden details as unverified. Stop once the result meets the brief.
+- To test reuse, choose a relevant outfit, pose, or setting. Change one factor and keep other controllable conditions stable.
+- When comparing methods, retain each first result and hide method labels during review. Report usable results and the total number attempted. A curated gallery cannot establish a first-pass success rate.
+- Compare positions only at similar framing, angle, and pose. Normalize distances against a common visible span after resizing. Matching positions alone cannot establish visual identity.
+- Test new sessions, different models, and group shots separately. State what remains untested.
 
-## 内部归档
+## Package a version
 
-每个角色单独建 UTF-8 CSV，前六列必填。角色列用代号。同一张图片只登记一次，合并多个用途。未知信息标为“未知”，保留原始版本。
+Use one UTF-8 [index](../templates/index.csv) per character. Fill in all six required fields. Keep extra columns if needed. Combine multiple uses of the same image in one row. Use `unknown` for missing descriptive information and `pending` for an undecided status.
 
-```csv
-角色,编号,状态,对照依据,用途与复核重点,包内路径,模型与设置,指令,首图与返修,审定意见
-```
+| Field | Meaning |
+| --- | --- |
+| `character` | One neutral code for this archive |
+| `id` | Unique image ID |
+| `status` | Review decision from the list below |
+| `reference` | Direct input IDs or design source |
+| `review_focus` | Intended use and details to verify |
+| `path` | Image path relative to the CSV, using forward slashes |
 
-状态可用“已确认、暂用、场景试用、待审、推荐待审、备选、退修、测试留档”。只把明确认可的版本记为已确认。用独立 Markdown 总结记录本次目标、可用图片与限制、实测结果、待决定的问题。
+Use `approved`, `provisional`, `scene_trial`, `pending`, `recommended`, `alternate`, `revise`, or `test_only`. Reserve `approved` for explicitly accepted images. Keep an editable [summary](../templates/summary.md) of goals, usage limits, results, and outstanding decisions.
 
-把 CSV 放在本批文件根目录。使用相对路径与正斜线，逐张列出 PNG、JPEG 或 WebP 静态图片。如已安装 Python 3.9+ 和 Pillow，可在技能根目录运行以下命令。
+From the skill root, with Python 3.9+ and Pillow installed, run the [archive tool](../scripts/asset_pack.py) against your working folder.
 
 ```sh
-python3 scripts/asset_pack.py build batch/index.csv batch/summary.md bundle-v1.zip
-python3 scripts/asset_pack.py check bundle-v1.zip
+python3 scripts/asset_pack.py build ../batch/index.csv ../batch/summary.md ../bundle-v1.zip
+python3 scripts/asset_pack.py check ../bundle-v1.zip
 ```
 
-构建仅收录清单内的原图、00_资产索引.csv 和 00_制作总结.md，填写尺寸与 SHA-256，拒绝重复或覆盖，完成后重读校验。检查旧包允许共同外层目录，格式不适配时保留旧包并说明检查范围。无脚本环境时手动核对可读文件。
+The builder writes only listed stills, `00_asset_index.csv`, and `00_production_summary.md`. It fills in `width_px`, `height_px`, and `sha256`, rejects duplicates and existing outputs, and checks the finished ZIP. The checker accepts a shared outer folder. A Chinese index retains its original column names, status vocabulary, and archive filenames. Use a single language for the reserved headers and statuses within one index.
 
-## 匿名展示
+If the script is unavailable, check accessible files manually and state the limits. Leave older archives unchanged.
 
-默认只介绍能力和交付物。以下为展示格式示例，不能当作实际测试记录。
+## Share an example
 
-> - **多角度参考图** · 对照正面、斜侧与侧面的轮廓。
-> - **造型变化图** · 对照同一姿势下的服装与角色特征。
-> - **验收摘要** · 标出可用范围、待修项和未测项。
-
-确需展示成品时，单独挑选获准的输出，以新序号命名。检查画面中的文字、标识、面孔和独特场景，以及文件名、路径、缩略图、元数据和附带说明。不得带出姓名、来源线索、内部编号、提示词、对照表或原始参考。仍可关联到保密内容时，只用通用文字说明。不要直接分享内部归档。
+Show the workflow and deliverable types by default. When sharing is authorized, select only cleared images and give copies fresh filenames. Inspect embedded metadata, thumbnails, paths, visible text, logos, faces, distinctive settings, and captions. Exclude private names, IDs, prompts, original references, and source records. If the source is still identifiable and confidential, use a text description. Keep internal archives private.
