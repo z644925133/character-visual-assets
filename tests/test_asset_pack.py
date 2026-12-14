@@ -78,6 +78,30 @@ class ArchiveTests(unittest.TestCase):
             self.assertEqual(header, self.header + ["宽度 px", "高度 px", "SHA-256"])
             self.assertEqual([r[:6] for r in rows], self.rows)
 
+    def wardrobe_round_trip(self, suffix, filename, states):
+        folder = ROOT / "templates"
+        self.header = (folder / f"wardrobe{suffix}.csv").read_text(encoding="utf-8-sig").strip().split(",")
+        base = (folder / f"index{suffix}.csv").read_text(encoding="utf-8-sig").strip().split(",")
+        self.assertEqual(self.header[:6], base)
+        self.summary.write_bytes((folder / f"summary{suffix}.md").read_bytes())
+        for i, row in enumerate(self.rows):
+            row[2] = states[i]
+            row.extend(["V", "front", "F", "B", "G", "direct", "pass",
+                        "unverified, occlusion" if not i else "pass", "pass", "001" if i else ""])
+        self.build()
+        self.command("check", self.out)
+        with zipfile.ZipFile(self.out) as z:
+            data = io.StringIO(z.read(filename).decode("utf-8-sig"))
+            reader = csv.reader(data)
+            self.assertEqual(next(reader)[:-3], self.header)
+            self.assertEqual([r[:-3] for r in reader], self.rows)
+
+    def test_wardrobe_en(self):
+        self.wardrobe_round_trip("", INDEX, ("revise", "pending"))
+
+    def test_wardrobe_zh(self):
+        self.wardrobe_round_trip(".zh-CN", "00_资产索引.csv", ("退修", "待审"))
+
     def test_reject_mixed_reserved_columns(self):
         self.header.append("角色")
         for row in self.rows:

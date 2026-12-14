@@ -1,33 +1,41 @@
 ---
 name: character-visual-assets
-description: "Create, extend, review, and package reusable character art for realistic or stylized still images. Use for character reference sheets, multiple views, expressions, poses, outfit changes, group shots, continuity checks, and versioned asset archives. Exclude standalone retouching, prose, voice work, and video production."
+description: "Create, extend, review, and archive reusable character stills in photographic or illustrated styles. Use for character sheets, new angles, expressions, poses, wardrobe swaps, outfit tests across body variants, group shots, and continuity checks. Exclude standalone retouching, prose, voice, and video."
 ---
 
 # Character Visual Assets
 
-Build a set of stills that keeps a character recognizable as the shot changes. Respond in the user's language. Use English for shared project names, filenames, and new templates by default. Follow an established naming scheme when continuing an existing archive.
+Build reusable stills that keep the character recognizable across shots. Respond in the user's language. Use English for new shared names and files. Preserve established naming in existing archives.
 
-## 1. Establish the reference
+## 1. Select the evidence
 
-- Identify the intended use and inspect the actual source images. Check the latest selections and keep approved, provisional, alternate, and rejected versions distinct. If two decisions conflict, flag the sources and pause only the affected choice.
-- Separate defining features from details that can change. Choose two recognizable traits, a silhouette, and a style reference for this character. Check the source and permitted use of references. Flag unresolved permissions.
-- For a review, report findings with evidence. For a production request, deliver the images if the host can generate or edit them. If it cannot, select references, give precise edit instructions, and state what remains unrendered.
+- Inspect the actual inputs and the latest explicit selections. Keep approved, provisional, alternate and rejected choices distinct. Resolve a conflict only for the affected feature.
+- For a review, give findings and evidence. When asked to produce images, deliver them if the host can render. Otherwise supply the best available references, precise instructions and a list of unrendered views.
+- For a simple edit, use the nearest accepted still. For a reusable design, separate the following roles. One image may serve several roles. Request only information that would change the result.
 
-## 2. Make only the views the task needs
+| Role | Preserve | Allow to change |
+| --- | --- | --- |
+| Face | Two distinctive features, gaze if fixed, hairline and chosen hairstyle | Expression, direction of gaze or hair when requested |
+| Body | Version, stance, proportions and silhouette from the closest matching view | Natural perspective, weight shift and fabric effects |
+| Outfit | Garment ID, construction, material and recognizable details | Ease, folds and drape for the wearer and pose |
 
-- Reuse an existing image when it fits. Start a new design with the most informative view. Choose a close-up for facial features or a full-length pose for proportions. Add angles, expressions, outfits, and action poses as the shots require.
-- Use a single source image as the base. Give each additional reference one job. Reserve contact sheets for review. Change one main variable at a time and allow the natural consequences, such as a shorter stride reducing arm swing. See the [production guide](references/production.md).
-- At a decision point, identify the options, recommend one, and explain the most important difference. Mark only explicitly selected versions as approved. A request to continue leaves previous review states unchanged.
+Treat measurements as design targets unless verified. Never infer physical dimensions from pixels. Record a sketch-based interpretation separately from a direct change to an existing image. Check permission and keep unresolved uses pending.
 
-## 3. Check continuity
+## 2. Create only the requested views
 
-- Compare defining features, proportions, the action, and physical contact first. Then inspect clothing, props, lighting direction, and framing. Check each person in a group separately. Judge exaggeration against the chosen art style.
-- If the result drifts, return to the last usable image and correct the largest discrepancy. Check conflicting references before retrying. Stop when the image meets its intended use.
-- Retest the specific risk. Distinguish a usable still from consistency across shots. Record the conditions, outcomes, and limits of each test. Draw no conclusions about motion or lip sync from stills alone.
+- Select one base per view. Assign every extra image a specific job. Keep the clothing model's face, anatomy and setting out of the transfer. When testing variants, return to each variant's own base. Keep the camera, stance and light comparable.
+- Change one main factor at a time. Add a profile when depth matters, or another angle when it resolves a specific uncertainty. Return standalone stills unless a comparison sheet was requested. Treat sheets as review material.
+- See the [production guide](references/production.md) for shot briefs, reusable garment IDs, tests and examples. For a choice, give the IDs, recommendation and deciding difference. Only explicit acceptance confers approval. Continuing does not change status.
 
-## 4. Deliver and protect the work
+## 3. Review the combination
 
-- For a small edit, return the revised image and a short change note. For an archive, keep the originals, an [index](templates/index.csv), and an [editable summary](templates/summary.md). Use the [local archive tool](scripts/asset_pack.py) to build a new version or check an existing one. Assess file integrity, visual quality, and permission to share separately.
-- Keep working files private. For authorized public examples, prepare separate copies. Review the visuals, filenames, metadata, and captions for identifying details. Use a text description if the images would still reveal a confidential source.
+- Report **identity**, **silhouette** and **garment** separately when evaluating a wardrobe or a batch. A correct outfit can still change the figure. Check hands, physical contact, props, light and framing as relevant. Review each person separately in group shots.
+- Compare each view against its own source. If requested differences collapse, flag the affected variants even when each still looks plausible. Mark hidden or incomparable details unverified. Use the optional [outline comparison](scripts/compare_silhouette.py) only on aligned views with clear edges, following the production guide.
+- Keep the initial result. Correct the largest discrepancy from the nearest usable base, then check the fix and the features meant to stay fixed. Stop when the brief is met. Separate first attempts from revisions, and static evidence from untested motion or lip sync.
 
-[简体中文使用指南](references/workflow.zh-CN.md)
+## 4. Deliver and protect
+
+- For a small edit, return the image and a short change note. For an archive, preserve originals, use the [basic index](templates/index.csv) or [wardrobe index](templates/wardrobe.csv) and an [editable summary](templates/summary.md). Run the [local archive tool](scripts/asset_pack.py). Check file integrity, visual results and sharing permission independently.
+- Keep references, source mappings, working files, prompts and private measurements out of public examples. Review authorized copies for identifying imagery, captions, filenames and metadata. Use a generic text example if a source remains identifiable.
+
+[简体中文指南](references/workflow.zh-CN.md) · [中文制作卡](references/production.zh-CN.md)

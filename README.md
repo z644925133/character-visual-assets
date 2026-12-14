@@ -1,10 +1,18 @@
 # Character Visual Assets
 
-**English** · [简体中文](README.zh-CN.md)
+**v1.3** · **English** · [简体中文](README.zh-CN.md)
 
 An Agent Skill for building a reusable set of character stills. Start with an approved image, vary the pose or outfit, and check whether the next shot still reads as the same person. Use it with realistic portraits, illustrations, or stylized designs.
 
 [Quick start](#quick-start) · [Skill](SKILL.md) · [Production guide](references/production.md) · [Asset index](templates/index.csv) · [Review template](templates/summary.md)
+
+## One garment, several designs
+
+Give the portrait, body reference and garment separate IDs. Reuse the same jacket across two builds while keeping each figure's original stance. A jacket can match perfectly even when the wrong face or proportions slip in.
+
+> Use $character-visual-assets to fit jacket G8 to both standing references. Keep each model's face, hair, proportions and pose. Use the jacket photo only for the garment. Compare the front and available profile views, flag hidden details and keep revisions separate.
+
+Check identity, silhouette and garment individually. The optional [wardrobe index](templates/wardrobe.csv) records each result and its parent image. For comparable views on a plain background, [measure visible outlines](references/production.md#compare-visible-outlines-when-useful) locally. The original six-column index still works.
 
 ## Visual walkthrough
 
@@ -73,9 +81,9 @@ Look at the face first. The gaze lifts from the page, then the corners of the mo
 
 The host client provides image generation and editing. Without image tools, use the skill for reference selection, review, and edit instructions. The archive checker verifies files. A reviewer still needs to assess visual quality and usage rights.
 
-## Optional local archive
+## Optional local tools
 
-Only the archive tool requires Python 3.9+ and Pillow. Run these commands from the repository root.
+The archive and silhouette tools use Python 3.9+ and Pillow. The workflow itself needs neither. Run these commands from the repository root.
 
 ```sh
 python3 -m pip install Pillow
@@ -99,4 +107,4 @@ The tool records dimensions and SHA-256 hashes for the listed PNG, JPEG, or WebP
 
 ## Privacy
 
-The archive tool runs locally without network requests. ZIPs retain the original image bytes, embedded metadata, index, and notes. Review the content and permissions before sharing any examples. Keep source material and working archives outside public repositories.
+Both tools run locally without network requests. ZIPs retain the original image bytes, embedded metadata, index, and notes. Review the content and permissions before sharing any examples. Keep source material and working archives outside public repositories.

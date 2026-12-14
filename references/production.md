@@ -1,5 +1,7 @@
 # Production guide
 
+[Shot brief](#shot-brief) · [Pick the base image](#pick-the-base-image) · [Reuse a wardrobe across variants](#reuse-a-wardrobe-across-variants) · [Compare visible outlines when useful](#compare-visible-outlines-when-useful) · [Review and retest](#review-and-retest) · [Package a version](#package-a-version) · [Share an example](#share-an-example)
+
 [简体中文](production.zh-CN.md)
 
 Use the sections relevant to the current shot. Assign a neutral character code and store any identity mapping separately.
@@ -28,6 +30,40 @@ Judge stylized proportions, outlines, colors, and shapes against the design shee
 > Use [image A] as the base. Preserve [features and framing]. Use [image B] only for [specific detail]. Change [one element] so that [observable result]. Allow [natural secondary changes]. Return one standalone still in [aspect ratio].
 
 Omit references that were not supplied.
+
+## Reuse a wardrobe across variants
+
+1. **Face.** Use a selected portrait to preserve two distinguishing features, such as eyelid shape and lip contour. State gaze and fringe direction separately. A hairstyle can change without a change of identity.
+2. **Body.** Use the matching standing or posed view for each version. Record shoulder, waist and hip widths or head-to-body proportions when visible. Label supplied height and circumferences with units and source. A target circumference cannot determine a unique profile. Keep conflicting targets separate until resolved.
+3. **Outfit.** Assign a stable garment ID. Describe neckline, sleeve attachment, seams, material and hem. Reuse the same ID across wearers. Change the cut or fabric under a new ID when it is a distinct design.
+4. **Combination.** Apply the outfit to each version's own base. Keep view, pose, framing and light stable. Compare first against the same version, then across versions. Use an existing profile to check depth. If only a drawing or a front view exists, mark the reconstructed angle as inferred.
+
+> Keep the stance and proportions from B4. Use F2 for the eyes and lip line. Take only the collar, button spacing and tapered hem of jacket G8 from the wardrobe photo. Let the sleeves crease at the wrists. Keep the camera fixed. Return a single front view.
+
+For one edit, give a short note. For a batch, the [wardrobe CSV](../templates/wardrobe.csv) adds optional fields to the same six required columns. Keep the basic CSV for earlier bundles. Use the summary for per-panel results on a sheet with multiple variants. Store any ID-to-source mapping privately.
+
+| Optional fields | What to record |
+| --- | --- |
+| `variant`, `view` | Design version and view, including which way the subject faces |
+| `face_ref`, `body_ref`, `outfit_ref` | Stable reference IDs. Record actual ordered inputs separately in `reference` |
+| `source_type`, `revision_of` | Direct edit, sketch interpretation or inferred view. Link a revision to the preceding output ID |
+| `face_check`, `silhouette_check`, `garment_check` | For each, write pass, revise or unverified with a short reason. Keep the user's approval status separate |
+
+In a hypothetical jacket review, F2's gaze holds, G8's collar and hem match, but a bag hides the waist. Leave the waist unverified. Recheck without the bag only if waist shape matters to the brief. Keep the original and assign the retest a new ID.
+
+## Compare visible outlines when useful
+
+Use [compare_silhouette.py](../scripts/compare_silhouette.py) for high-contrast, aligned stills. Inspect both images first. Choose the same two visible vertical landmarks for the top and bottom of each box. Exclude captions, arms, hair or props that cross the measured edge. Use one panel at a time. Skip the measurement when pose, perspective or clothing obscures the shape of interest.
+
+```sh
+python3 scripts/compare_silhouette.py before.png after.png --box 30 20 630 820 --after-box 15 10 315 410 --band .40 .45
+python3 scripts/compare_silhouette.py before.png after.png --box 20 30 280 830 --band .35 .40 --edge left --baseline .50 .54
+```
+
+- Replace the example coordinates. Boxes are left, top, right, bottom in oriented pixels, excluding the last column and row at the right and bottom boundaries. If omitted, the full frame supplies the span. The second image inherits the first box unless overridden. Bands are fractions of box height and need at least three rows.
+- Default mode measures median silhouette width. For a profile, select the outward edge and a separate baseline band. The result is the difference between median edge positions, positive when the target extends outward. Each value is divided by its box height. `delta_pp` is after minus before in percentage points.
+- Foreground defaults to grayscale below 150. Use `--light` for light-on-dark and `--cutoff N` to adjust contrast for both inputs. Missing, clipped or disconnected spans require a clearer region or manual review. Check sensitivity near the chosen cutoff.
+- Record the settings and visible change. Fabric thickness and drape affect the outline. Never translate it into physical measurements or an automatic verdict on identity or fit.
 
 ## Review and retest
 

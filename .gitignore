@@ -13,13 +13,17 @@
 !/references/workflow.zh-CN.md
 !/scripts/
 !/scripts/asset_pack.py
+!/scripts/compare_silhouette.py
 !/templates/
 !/templates/index.csv
 !/templates/summary.md
 !/templates/index.zh-CN.csv
+!/templates/wardrobe.csv
+!/templates/wardrobe.zh-CN.csv
 !/templates/summary.zh-CN.md
 !/tests/
 !/tests/test_asset_pack.py
+!/tests/test_silhouette.py
 
 # Only the curated demonstration files belong in the public gallery.
 !/docs/

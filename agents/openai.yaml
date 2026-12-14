@@ -1,4 +1,4 @@
 interface:
   display_name: "Character Visual Assets"
-  short_description: "Design character views and check continuity across shots"
-  default_prompt: "Use $character-visual-assets to review these character references, identify the most useful missing view, and produce it while preserving the defining features."
+  short_description: "Create character views and check identity, fit and proportions"
+  default_prompt: "Use $character-visual-assets to change the outfit in my standing reference, preserve the face and proportions, and flag any visible drift."
