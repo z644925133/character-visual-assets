@@ -102,3 +102,18 @@ If the script is unavailable, check accessible files manually and state the limi
 ## Share an example
 
 Show the workflow and deliverable types by default. When sharing is authorized, select only cleared images and give copies fresh filenames. Inspect embedded metadata, thumbnails, paths, visible text, logos, faces, distinctive settings, and captions. Exclude private names, IDs, prompts, original references, and source records. If the source is still identifiable and confidential, use a text description. Keep internal archives private.
+
+## Offline review pack
+
+For a complete set follow the [series workflow](series.md). Use [series.csv](../templates/series.csv) or an existing basic or wardrobe index. Keep the six required fields. Extra fields are optional. Put one identifier in `group` for each category, a short title in `view`, styling in `look`, and actual purpose in `role`. Enter a local prior ID under `revision_of` only when included. Record excluded sources separately. Give restricted views an `allowed_use` and describe the replacement under `review_focus`.
+
+For an unscaled, lossless crop use the parent ID alone in `reference` and four space-separated integers in `source_rectangle_xywh`. Use the stored image coordinate system from the top left. Leave the rectangle empty for resized or regenerated frames. Record design constraints separately from ordered generation inputs.
+
+Use the following command **instead of** the basic build for an offline gallery. Run it from the project root. Keep the shared archive script and HTML template beside the review script. Supply only existing, authorized notes relative to the index, repeating or omitting the note flag as needed.
+
+```sh
+python3 scripts/review_pack.py ../batch/index.csv ../batch/summary.md ../set-v2.zip --note notes/appearance.md --note notes/production.md
+python3 scripts/asset_pack.py check ../set-v2.zip
+```
+
+The review builder checks crop pixels, bounds and local revision links. The standard check verifies the indexed images. Neither judges likeness. Open `00_Gallery.html` after extraction, search by ID or look, open a frame and pin a reference with **Compare with…**. Inspect the notes and exercise both arrows. Test-only files appear in Archive. Keep the ZIP private.

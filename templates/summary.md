@@ -39,3 +39,13 @@ Optional design targets — [height, circumferences, body height in head lengths
 ## Next decision
 
 [Identify the remaining decision or explain why this version meets its intended use.]
+
+## Full set · when requested
+
+| Role / feature | Selected ID | Excluded inputs | Allowed use or inference |
+| --- | --- | --- | --- |
+| | | | |
+
+- First pass → replacement, reason, remaining limits and affected descendants
+- Original sources, prior boards, new full outputs, panel exports and detail crops counted separately
+- Usable views, missing views, offline gallery checks and untested behavior

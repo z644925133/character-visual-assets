@@ -1,12 +1,20 @@
 # Character Visual Assets
 
-**v1.3** · [English](README.md) · **简体中文**
+**v1.4** · [English](README.md) · **简体中文**
 
 角色视觉资产制作 · 用一组可复用的参考图，保持角色在不同镜头里的辨识度。
 
 同一个角色从正面转到侧面，换掉整套衣服，再坐下来写字。哪些特征应该保持，哪些细节应该跟着动作变？这个 Agent Skill 把选图、生成、对照和归档串起来，适用于写实人物、插画和风格化角色。
 
 [快速开始](#快速开始) · [英文技能正文](SKILL.md) · [中文工作流](references/workflow.zh-CN.md) · [制作卡与验收方法](references/production.zh-CN.md) · [索引模板](templates/index.zh-CN.csv) · [总结模板](templates/summary.zh-CN.md)
+
+## 从模板到完整包
+
+“先出模板”只做一张人物设定板。“先做一张”只改指定图。对比后可分别选择各项特征。“制作完整包”接续选定版本，补齐可复用视图和离线对比画册。
+
+> 新开一版，仅使用原始照片和选定的站姿要求。恢复原发型和原肤色，行走参考只借动作。做成完整包，标出推演角度。
+
+[分阶段流程](references/series.zh-CN.md) · [生成离线画册](references/production.zh-CN.md#离线画册) · [扩展索引](templates/series.csv)
 
 ## 同一件衣服，多种体型
 

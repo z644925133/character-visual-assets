@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Character review</title>
+<style>
+*{box-sizing:border-box}body{max-width:1700px;margin:auto;padding:3vw;background:#141416;color:#faf8f3;font:15px/1.5 system-ui,sans-serif}header,nav,aside{display:flex;flex-wrap:wrap;gap:12px;align-items:center}header,aside{justify-content:space-between}h1{font:normal 40px Georgia;margin:0}input,select,button{font:inherit;color:inherit;border:1px solid #646368;border-radius:4px;background:#202023;max-width:100%;padding:7px 12px}button{cursor:pointer}button:hover,button[aria-pressed=true]{background:#efece2;color:#171718}a{color:inherit}nav,footer{padding:18px 0;margin:20px 0;border-block:1px solid #58585c}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:22px 12px}main button{display:grid;gap:5px;text-align:left;padding:7px}img{width:100%;object-fit:contain;background:#19191b}main img{height:clamp(240px,30vw,510px)}dialog{width:min(97vw,1500px);max-height:96vh;border:1px solid #666;background:#18181c;color:inherit;padding:14px}dialog::backdrop{background:#000e}section{display:flex;gap:10px;margin:12px 0}figure{margin:0;flex:1;min-width:0}figure img{height:60vh}footer,small,figcaption{font-size:13px;overflow-wrap:anywhere}footer{color:#cdc9bf}button:focus-visible{outline:3px solid #c6e6fc}@media(max-width:680px){figure img{height:42vh}h1{font-size:30px}nav{gap:5px}}
+</style></head><body>
+<header><h1>@@TITLE@@ · Character review</h1><input id="q" type="search" placeholder="ID, view or outfit" aria-label="Search images"></header>
+<nav></nav><p id="total"></p><main></main><footer>@@NAV@@</footer>
+<dialog aria-label="Compare images"><aside><strong id="title"></strong><button id="close">Close ×</button></aside>
+<section><figure><img id="pic" alt=""><figcaption id="size"></figcaption></figure>
+<figure id="fixed" hidden><img id="ref" alt=""><figcaption id="caption"></figcaption></figure></section>
+<aside><button id="prev">← Prev</button><button id="next">Next →</button><select id="pin" aria-label="Comparison reference"><option value="">Compare with…</option></select><a id="full" target="_blank" rel="noopener">Open full size</a><a id="save" download>Save image</a></aside><p id="note"></p></dialog>
+<script>
+const rows=@@DATA@@;
+const $=q=>document.querySelector(q), modal=$('dialog');
+const labels={A:'Masters',B:'Body',I:'Second look',F:'Face',E:'Expression',H:'Hair',P:'Pose',W:'Wardrobe',C:'Scenes',K:'Key stills',S:'Sheets',D:'Details',R:'Sources'};
+const title=r=>[r.id,r.title,r.look].filter(Boolean).join(' · ');
+const groups=[...new Set(rows.map(r=>r.group))];
+let list=[],pos=0;
+function el(kind,str){const n=document.createElement(kind);n.textContent=str;return n}
+function show(i){
+ pos=(i+list.length)%list.length;
+ const r=list[pos];
+ $('#title').textContent=title(r);
+ $('#pic').src=$('#full').href=$('#save').href=r.src;
+ $('#pic').alt=title(r);
+ $('#size').textContent=r.size+' px · '+r.status;
+ $('#note').textContent=[r.review,r.use,'Source · '+r.source].filter(Boolean).join(' / ');
+ if(!modal.open)modal.showModal()
+}
+function render(group,term=''){
+ list=rows.filter(r=>(!group||r.group===group)&&title(r).toLowerCase().includes(term));
+ for(const b of $('nav').children)b.setAttribute('aria-pressed',String(b.dataset.key===group));
+ $('#total').textContent=list.length+' / '+rows.length+' images';
+ $('main').replaceChildren();
+ list.forEach((r,i)=>{
+  const b=el('button',''),img=el('img','');
+  img.loading='lazy';img.src=r.src;img.alt=title(r);
+  b.append(img,el('strong',title(r)),el('small',r.size+' · '+r.status));
+  b.onclick=()=>show(i);$('main').append(b)
+ })
+}
+for(const g of [...groups,'']){
+ const label=Object.prototype.hasOwnProperty.call(labels,g)?labels[g]:g;
+ const b=el('button',label||'All');b.dataset.key=g;
+ b.onclick=()=>{$('#q').value='';render(g)};$('nav').append(b)
+}
+for(const r of rows){const o=el('option',title(r));o.value=r.id;$('#pin').append(o)}
+$('#pin').onchange=()=>{
+ const r=rows.find(x=>x.id===$('#pin').value);
+ $('#fixed').hidden=!r;
+ if(r){$('#ref').src=r.src;$('#ref').alt=$('#caption').textContent=title(r)}
+};
+$('#prev').onclick=()=>show(pos-1);$('#next').onclick=()=>show(pos+1);
+$('#close').onclick=()=>modal.close();
+modal.onkeydown=e=>{if(e.target===$('#pin'))return;if(e.key==='ArrowLeft')show(pos-1);if(e.key==='ArrowRight')show(pos+1)};
+$('#q').oninput=e=>render('',e.target.value.trim().toLowerCase());
+render(groups.includes('A')?'A':groups.find(g=>g!=='Archive')||'');
+</script></body></html>

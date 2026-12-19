@@ -101,3 +101,18 @@ python3 scripts/asset_pack.py check ../bundle-v1.zip
 > - **验收摘要** · 标出可用范围、待修项和未测项。
 
 确需展示成品时，单独挑选获准的输出，以新序号命名。检查画面中的文字、标识、面孔和独特场景，以及文件名、路径、缩略图、元数据和附带说明。不得带出姓名、来源线索、内部编号、提示词、对照表或原始参考。仍可关联到保密内容时，只用通用文字说明。不要直接分享内部归档。
+
+## 离线画册
+
+制作完整包时，按[分阶段流程](series.zh-CN.md)选择[扩展索引](../templates/series.csv)或原有基础、换装索引。保留六个必填字段。扩展列可选，中文基础表也可追加同名英文扩展列。用 group 分组，view 写短标题，look 写造型，role 写实际用途。revision_of 仅填包内被替换的编号。排除的来源另记。allowed_use 写限用范围，复核重点注明替代编号。
+
+原尺寸无损拆图在对照依据中只写一个父图编号，source_rectangle_xywh 写四个空格分隔的整数。按原图存储像素，自左上角起算横坐标、纵坐标、宽、高。放大或重绘留空，实际输入顺序和设计要求分开记录。
+
+以下命令替代基础构建，在项目根目录运行。保留同目录的基础归档脚本和 HTML 模板。附加笔记须为索引目录内获准收录的 Markdown 文件，按实际情况重复或省略 --note。
+
+```sh
+python3 scripts/review_pack.py ../batch/index.csv ../batch/summary.md ../set-v2.zip --note notes/appearance.md --note notes/production.md
+python3 scripts/asset_pack.py check ../set-v2.zip
+```
+
+画册版构建时核对裁切边界、像素与包内修订关系。基础检查命令复核索引图片。视觉一致性需另行看图。解压后打开 00_Gallery.html，搜索编号或造型，点图，用 Compare with… 固定对照，检查笔记链接、前后翻页与首尾循环。测试留档图放入 Archive。成包仅供内部使用。

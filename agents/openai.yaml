@@ -1,4 +1,4 @@
 interface:
   display_name: "Character Visual Assets"
-  short_description: "Create character views and check identity, fit and proportions"
-  default_prompt: "Use $character-visual-assets to change the outfit in my standing reference, preserve the face and proportions, and flag any visible drift."
+  short_description: "Build character sheets, compare edits and package full sets"
+  default_prompt: "Use $character-visual-assets to create one character board first, keeping the face, proportions and outfit references separate."

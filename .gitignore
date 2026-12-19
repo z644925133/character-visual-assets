@@ -40,3 +40,9 @@
 !/docs/images/shot-write.webp
 !/docs/images/shot-pause.webp
 !/docs/images/shot-smile.webp
+!/references/series.md
+!/references/series.zh-CN.md
+!/scripts/review_pack.py
+!/scripts/gallery.html
+!/templates/series.csv
+!/tests/test_review_pack.py

@@ -1,10 +1,18 @@
 # Character Visual Assets
 
-**v1.3** · **English** · [简体中文](README.zh-CN.md)
+**v1.4** · **English** · [简体中文](README.zh-CN.md)
 
 An Agent Skill for building a reusable set of character stills. Start with an approved image, vary the pose or outfit, and check whether the next shot still reads as the same person. Use it with realistic portraits, illustrations, or stylized designs.
 
 [Quick start](#quick-start) · [Skill](SKILL.md) · [Production guide](references/production.md) · [Asset index](templates/index.csv) · [Review template](templates/summary.md)
+
+## From one board to a complete set
+
+Ask for a template to see one board first. Try changes on individual frames and select features independently. Ask for a full set to expand the chosen version into reusable views and an offline comparison gallery.
+
+> Start a new version using only my original photos and the selected standing posture. Keep the original hair and complexion. Take only the movement from the walking reference. Deliver the full set and label inferred angles.
+
+[Step-by-step workflow](references/series.md) · [Build a review ZIP](references/production.md#offline-review-pack) · [Extended CSV](templates/series.csv)
 
 ## One garment, several designs
 
