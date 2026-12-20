@@ -1,0 +1,13 @@
+character,id,status,reference,review_focus,path,group,view,look,kind
+CastAnchor,F01,provisional,Face study,Compare eye shape and lip line,images/view-front.webp,F,Front,Orange,AI still
+CastAnchor,F02,provisional,Face study,The head turns while the eyes stay on camera,images/view-turn.webp,F,Turn with eye contact,Orange,AI still
+CastAnchor,F03,provisional,Face study,Compare the chin and nose in profile,images/view-profile.webp,F,Profile,Orange,AI still
+CastAnchor,W01,provisional,Wardrobe study,Use the shoulders and soles to align the standing views,images/look-skirt.webp,W,Original outfit,Skirt,AI still
+CastAnchor,W02,provisional,Wardrobe study,Compare the waistband and fingertips with W01,images/look-denim.webp,W,Blue knit,Denim,AI still
+CastAnchor,W03,provisional,Wardrobe study,Check shoulder width against W01,images/look-sport.webp,W,Tee and shorts,Sportswear,AI still
+CastAnchor,P01,provisional,Pose study,Inspect contact between the palm and bench,images/motion-seated.webp,P,Seated,Skirt,AI still
+CastAnchor,P02,provisional,Pose study,Inspect the arm swing and skirt,images/motion-stride.webp,P,Long stride,Skirt,AI still
+CastAnchor,P03,provisional,Pose study,Compare the shorter step with P02,images/motion-step.webp,P,Short step,Skirt,AI still
+CastAnchor,E01,provisional,Expression study,Check pen grip before the gaze changes,images/shot-write.webp,E,Writing,Desk,AI still
+CastAnchor,E02,provisional,Expression study,Use the eye line as a reference for E03,images/shot-pause.webp,E,Looking up,Desk,AI still
+CastAnchor,E03,provisional,Expression study,Compare lip corners and notebook position with E02,images/shot-smile.webp,E,Small smile,Desk,AI still

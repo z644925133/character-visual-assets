@@ -46,3 +46,7 @@
 !/scripts/gallery.html
 !/templates/series.csv
 !/tests/test_review_pack.py
+
+# Public review example. Keep private batches excluded.
+!/docs/sample.csv
+!/docs/sample.md

@@ -1,118 +1,101 @@
-# Character Visual Assets
+<h1 align="center">CastAnchor</h1>
+<p align="center"><strong>Change the shot. Keep the character.</strong></p>
+<p align="center">
+  <strong>English</strong> · <a href="README.zh-CN.md">简体中文</a> ·
+  <a href="#quick-start">Quick start</a> · <a href="#try-the-sample">Try the sample</a> ·
+  <a href="SKILL.md">Skill v1.4</a>
+</p>
 
-**v1.4** · **English** · [简体中文](README.zh-CN.md)
+An **Agent Skill for character consistency** in AI images. Build a character sheet, compare edits to the face, pose and clothing, then hand off the selected stills in a ZIP with an offline gallery.
 
-An Agent Skill for building a reusable set of character stills. Start with an approved image, vary the pose or outfit, and check whether the next shot still reads as the same person. Use it with realistic portraits, illustrations, or stylized designs.
-
-[Quick start](#quick-start) · [Skill](SKILL.md) · [Production guide](references/production.md) · [Asset index](templates/index.csv) · [Review template](templates/summary.md)
-
-## From one board to a complete set
-
-Ask for a template to see one board first. Try changes on individual frames and select features independently. Ask for a full set to expand the chosen version into reusable views and an offline comparison gallery.
-
-> Start a new version using only my original photos and the selected standing posture. Keep the original hair and complexion. Take only the movement from the walking reference. Deliver the full set and label inferred angles.
-
-[Step-by-step workflow](references/series.md) · [Build a review ZIP](references/production.md#offline-review-pack) · [Extended CSV](templates/series.csv)
-
-## One garment, several designs
-
-Give the portrait, body reference and garment separate IDs. Reuse the same jacket across two builds while keeping each figure's original stance. A jacket can match perfectly even when the wrong face or proportions slip in.
-
-> Use $character-visual-assets to fit jacket G8 to both standing references. Keep each model's face, hair, proportions and pose. Use the jacket photo only for the garment. Compare the front and available profile views, flag hidden details and keep revisions separate.
-
-Check identity, silhouette and garment individually. The optional [wardrobe index](templates/wardrobe.csv) records each result and its parent image. For comparable views on a plain background, [measure visible outlines](references/production.md#compare-visible-outlines-when-useful) locally. The original six-column index still works.
-
-## Visual walkthrough
-
-These **12 AI-generated stills** show four ways to check continuity. Each set isolates a different design question.
-
-### 01 · Head direction and gaze
-
-| Front | Three-quarter view | Profile |
+| F01 · Front | F02 · Head turned, eyes on camera | F03 · Profile |
 | :---: | :---: | :---: |
-| ![Front view with eyes on the camera](docs/images/view-front.webp) | ![Head turned to the right of the frame, eyes still on the camera](docs/images/view-turn.webp) | ![Profile looking to the right of the frame](docs/images/view-profile.webp) |
+| ![Front portrait in an orange top](docs/images/view-front.webp) | ![Head turned right while looking at the camera](docs/images/view-turn.webp) | ![The gaze follows the head to the right](docs/images/view-profile.webp) |
 
-In the middle image, the head turns while the eyes stay on the camera. In the profile, the gaze follows the turn. **Describe head direction and gaze separately** to distinguish a sidelong glance from looking straight ahead.
-
-Check eye shape and the line of the lips from the front. In profile, compare the relative positions of the nose, lips, and chin. Let the far eye disappear naturally.
-
-### 02 · The same pose in three outfits
-
-| Base outfit | Everyday wear | Sportswear |
-| :---: | :---: | :---: |
-| ![Orange sleeveless top, long navy skirt and sandals](docs/images/look-skirt.webp) | ![Blue cardigan, straight-leg jeans and white shoes](docs/images/look-denim.webp) | ![Two-tone shirt, green shorts and striped socks](docs/images/look-sport.webp) |
-
-The waistband appears lower in the jeans. Before you adjust the body, **compare the shoulders, fingertips, and soles** across all three frames. Different garments sit at different heights on the same body.
-
-> **Try this edit** — Start from the full-length standing reference. Keep the face, shoulder width, hand positions, stance, and camera angle. Change the outfit to a pale blue short-sleeved cardigan over a white tee, straight-leg jeans, and white shoes. Let the knit drape naturally. Keep both soles on the ground and leave space above the head and below the feet.
-
-### 03 · Weight and stride
-
-| Seated | Long stride | Relaxed walk |
-| :---: | :---: | :---: |
-| ![Seated on a bench with one hand on the knee and one on the seat](docs/images/motion-seated.webp) | ![Wide step with a pronounced arm swing and flowing skirt](docs/images/motion-stride.webp) | ![Shorter step with the arms closer to the body](docs/images/motion-step.webp) |
-
-Compare the two walking poses. As the step shortens, the arms swing less and the skirt settles closer to the legs. Use the longer stride to suggest urgency and the shorter one for an unhurried walk.
-
-For the seated pose, inspect the contact points. Does the supporting hand rest on the bench? Does the fabric fall naturally over the knees?
-
-### 04 · A change of expression across three shots
-
-| Writing | Looking up | A small smile |
-| :---: | :---: | :---: |
-| ![Looking down at the page with a pen in the right hand](docs/images/shot-write.webp) | ![Looking up, still holding the pen](docs/images/shot-pause.webp) | ![Holding eye contact with a slight closed-mouth smile](docs/images/shot-smile.webp) |
-
-Look at the face first. The gaze lifts from the page, then the corners of the mouth rise and the lower eyelids tighten slightly. Now cover the face and compare the pen grip, notebook binding, buttons, and window frame.
-
-**To revise the smile**, start with the middle frame. It already has the right head angle, framing, and props. Only the expression needs to change. This comparison covers stills. Motion and lip sync require separate tests.
+**Look at the middle frame.** The head turns, but the eyes stay on the camera. If you want a sidelong glance, start with F02. For a full profile, use F03. All 12 examples on this page are AI-generated stills.
 
 ## Quick start
 
-1. Download or clone this repository. Keep the folder containing `SKILL.md` and its subfolders together under the name `character-visual-assets`.
-2. Place the folder in your client's skills directory, or supply the skill and supporting files to a session that can read them.
-3. Provide reference images you have permission to use. Choose one of the prompts below.
+1. Download this repository with **Code → Download ZIP**. Extract it and name the folder containing [SKILL.md](SKILL.md) `character-visual-assets`. Keep its subfolders together in your client's skills directory.
+2. Attach references you have permission to use. Your client provides the image generation or editing tools. You can also use the [production guide](references/production.md) for a review.
+3. Start with one board. The invocation stays `$character-visual-assets`.
 
-**Create a view**
+```text
+Use $character-visual-assets to create one character sheet.
+Give the portrait and the full standing view the most space.
+Use my layout example only for composition. Stop after one board.
+```
 
-> Use $character-visual-assets to select a close-up as the reference. Identify two defining features, then create a three-quarter view. Return the images separately and flag any details hidden by the turn.
+## Change the outfit
 
-**Review an existing sequence**
+| W01 · Original look | W02 · Knit and denim | W03 · Sportswear |
+| :---: | :---: | :---: |
+| ![Orange top and long skirt](docs/images/look-skirt.webp) | ![Blue cardigan and jeans](docs/images/look-denim.webp) | ![Two-tone tee and shorts](docs/images/look-sport.webp) |
 
-> Use $character-visual-assets to compare these three frames in order. Check appearance, gaze, hands, and props. Identify the most distracting discontinuity and recommend a starting frame for a revision. Review only.
+The jeans sit lower than the skirt. **Align the soles, then check the shoulders and fingertips.** A different waistband can make the torso look longer. Check the face, silhouette and garment separately.
 
-| Task | Input | Deliverable |
-| --- | --- | --- |
-| Establish a design | Brief or selected image | Reference still and defining traits |
-| Change an outfit or expression | Base image and requested change | New still and a short change note |
-| Review continuity | Related frames in order | Specific discrepancies, fixes, and open questions |
-| Archive a version | Selected images, index, and summary | Verified ZIP and editable notes |
+> Keep the stance from W01 and the face from F01. Take only the outfit from W02. Keep the camera fixed and leave a little floor below both shoes.
 
-The host client provides image generation and editing. Without image tools, use the skill for reference selection, review, and edit instructions. The archive checker verifies files. A reviewer still needs to assess visual quality and usage rights.
+### Keep one change and undo another
 
-## Optional local tools
+| What you want | What to ask for |
+| --- | --- |
+| A single trial | “Change only the hairstyle. Give me one close-up.” |
+| A mix of versions | “Keep the stance from version two. Bring back the hair and complexion from version one. Show both at the same scale.” |
+| A clean restart | “Use only the original references. Exclude the previous pack and anything derived from it.” |
+| A full set | “Build the selected version. Include separate face and standing references, angles, expressions, poses and outfits. Label inferred views and include the offline gallery.” |
 
-The archive and silhouette tools use Python 3.9+ and Pillow. The workflow itself needs neither. Run these commands from the repository root.
+[Full workflow](references/series.md) · [Compare one garment across builds](references/production.md#reuse-a-wardrobe-across-variants) · [Check visible outlines](references/production.md#compare-visible-outlines-when-useful)
+
+## Try the sample
+
+Use the **12 images already in this repository** to try the handoff without generating anything. From the extracted repository root, use Python 3.9+ with Pillow.
 
 ```sh
 python3 -m pip install Pillow
-python3 -m unittest discover -s tests -v
+python3 scripts/review_pack.py docs/sample.csv docs/sample.md ../castanchor-demo.zip
+python3 scripts/asset_pack.py check ../castanchor-demo.zip
 ```
 
-Create a working folder outside the repository, such as `../batch/`. Copy the [CSV index](templates/index.csv) and [summary](templates/summary.md) into it. Fill in the summary and add one row per image. Use paths relative to the CSV.
+Extract the ZIP and open **`00_Gallery.html`**. Choose **Wardrobe**, open **W02**, then pin **W01** under **Compare with…**. Step through the outfits while the original stays put. Use a fresh output name for another run.
 
-```csv
-character,id,status,reference,review_focus,path
-A,001,approved,design,Front silhouette,images/front.png
-A,002,pending,001,Three-quarter view and occlusion,images/angle.png
-```
+| Inside the ZIP | Purpose |
+| --- | --- |
+| `images/` | Individual stills, ready to use as references |
+| `00_Gallery.html` | Search by ID, pin a reference and compare frames offline |
+| `00_asset_index.csv` | Find each image's source, status, dimensions and checksum |
+| `00_production_summary.md` | Read the review notes and limits |
 
-```sh
-python3 scripts/asset_pack.py build ../batch/index.csv ../batch/summary.md ../bundle-v1.zip
-python3 scripts/asset_pack.py check ../bundle-v1.zip
-```
+[Browse the sample index](docs/sample.csv) · [Read the review notes](docs/sample.md) · [Build your own pack](references/production.md#offline-review-pack)
 
-The tool records dimensions and SHA-256 hashes for the listed PNG, JPEG, or WebP stills. It rejects duplicate images and refuses to overwrite an existing archive. The read-only check also supports earlier Chinese-language bundles.
+## More examples
 
-## Privacy
+<details>
+<summary><strong>Pose · What changes when a stride gets shorter?</strong></summary>
 
-Both tools run locally without network requests. ZIPs retain the original image bytes, embedded metadata, index, and notes. Review the content and permissions before sharing any examples. Keep source material and working archives outside public repositories.
+| P01 · Seated | P02 · Long stride | P03 · Short step |
+| :---: | :---: | :---: |
+| ![Hand resting on a bench](docs/images/motion-seated.webp) | ![Long stride with a wide arm swing](docs/images/motion-stride.webp) | ![Shorter step with arms near the torso](docs/images/motion-step.webp) |
+
+Check the hand against the bench in P01. Compare P02 and P03. As the step shortens, the arms swing less and the skirt settles closer to the legs. Borrow the gesture from a pose reference and keep the build from the standing reference.
+
+</details>
+
+<details>
+<summary><strong>Expression · Which frame should the smile start from?</strong></summary>
+
+| E01 · Writing | E02 · Looking up | E03 · Small smile |
+| :---: | :---: | :---: |
+| ![Looking down at a notebook](docs/images/shot-write.webp) | ![Looking up with the pen in hand](docs/images/shot-pause.webp) | ![A subtle smile at the same desk](docs/images/shot-smile.webp) |
+
+Use E02 to revise the smile. It already has the right gaze and head position. Cover the face and compare the pen grip, buttons, notebook and window frame.
+
+</details>
+
+## Working files
+
+[Basic index](templates/index.csv) · [Series index](templates/series.csv) · [Wardrobe index](templates/wardrobe.csv) · [Review template](templates/summary.md) · [Archive instructions](references/production.md#package-a-version)
+
+The archive checker verifies files, dimensions and hashes. The review builder also checks registered native crops. Judge likeness and continuity visually. Still images alone do not establish video or lip-sync quality.
+
+Keep private batches outside the repository. ZIPs can retain original images, metadata and notes. Review permissions and remove private material before sharing.
